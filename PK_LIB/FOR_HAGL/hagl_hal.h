@@ -1,8 +1,8 @@
 #ifndef INC_HAGL_HAL_H_
 #define INC_HAGL_HAL_H_
 
-#include "TFT_ST7735/TFT_ST7735.h"
 #include "bitmap.h"
+#include "TFT_ST7735/TFT_ST7735.h"
 
 #define DISPLAY_WIDTH 	(LCD_WIDTH)
 #define DISPLAY_HEIGHT 	(LCD_HEIGHT)

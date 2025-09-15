@@ -185,7 +185,7 @@ void ST7735_clear_display(void)
 {
 	for (int i = 0; i < LCD_HEIGHT * LCD_WIDTH; i++)
 	{
-		frame_buffer[i] = WHITE;
+		frame_buffer[i] = BLACK;
 	}
 }
 

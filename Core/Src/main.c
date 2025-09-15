@@ -13,17 +13,30 @@
 #include "dma.h"
 #include "i2c.h"
 #include "spi.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+
+#include <stdio.h>
+
 #include "hagl.h"
-#include "font6x9.h"
+//#include "font6x9.h"
 #include "rgb565.h"
 
 #include "FOR_HAGL/metaballs.h"
 #include "FOR_HAGL/rotozoom.h"
 #include "FOR_HAGL/plasma.h"
+
+#include "UTILS/utils.h"
+#include "PK_Soft_Timers/soft_timers.h"
+
+#include "Common/tsensor.h"
+#include "STLM75/stlm75.h"
+#include "LPS331/lps331.h"
+#include "HTS221/HTS221_i2c_lib.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,6 +59,10 @@
 /* USER CODE BEGIN PV */
 
 uint32_t Tick_LD2;
+
+TSENSOR_InitTypeDef Stlm75;
+PSENSOR_InitTypeDef Lps331;
+HSENSOR_InitTypeDef Hts221;
 
 /* USER CODE END PV */
 
@@ -92,6 +109,7 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_I2C1_Init();
+  MX_USART2_UART_Init();
   MX_SPI1_Init();
 
   /* Initialize interrupts */
@@ -111,50 +129,61 @@ int main(void)
 //  LED_RGB_R_GPIO_Port->BSRR = (LED_RGB_R_Pin|LED_RGB_G_Pin|LED_RGB_B_Pin) << 16; // w stan niski
 //	LED_RGB_R_GPIO_Port->BSRR = (LED_RGB_R_Pin | LED_RGB_G_Pin | LED_RGB_B_Pin); // w stan wysoki
 
+  printf("Program starting...\n");
 
-	ST7735_init(&hspi1);
+  ST7735_init(&hspi1);
 
-//	metaballs_init();
-//	rotozoom_init();
-//	plasma_init();
+  HAL_Delay(1000);
+
+  ST7735_clear_display();
+  ST7735_copy();
+
+  HAL_Delay(1000);
+
+  STLM75_Init(&Stlm75, &hi2c1, LM75_ADDRESS);
+  HAL_Delay(500);
+
+  pressure_i2cDriverInit(&Lps331, &hi2c1, LPS331_ADDRESS);
+  if (pressure_defaultCofig(&Lps331) == 1)
+  {
+	  printf("LPS331 OK\n");
+  }
+  else
+  {
+	  printf("LPS331 ERR\n");
+  }
+
+  HAL_Delay(500);
+
+  HTS221_i2cDriverInit(&Hts221, &hi2c1, HTS221_ADDRESS);
+  if (HTS221_I2C_Init(&Hts221))
+  {
+	  printf("HTS221 ERR\n");
+  }
+  else
+  {
+	  printf("HTS221 OK\n");
+  }
+
+  HAL_Delay(500);
+
+  Info_Text();
+
+  HAL_Delay(1000);
+
+  Demo_Text();
+
+  HAL_Delay(2000);
+
+  soft_timers_init();
+
+//  soft_timers_timer_set(0, 1000, 1, timer_oled);
+  soft_timers_timer_set(1, 2000, 1, timer_sensors);
+//  soft_timers_timer_set(1, 1500, 1, timer_tft);
+
+  HAL_Delay(500);
 
 
-	HAL_Delay(1000);
-
-	// Draw frame
-//	for (int i = 0; i < 16; i++)
-//	{
-//		hagl_draw_rounded_rectangle(2 + i, 2 + i, 126 - i, 126 - i, 8 - i,
-//				rgb565(i * 16, 0, 0));
-//	}
-//	int i = 1;
-//	hagl_draw_rounded_rectangle(2 + i, 2 + i, 126 - i, 126 - i, 8 - i,
-//					rgb565(i * 16, 0, 0));
-
-	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
-
-	// Write text on the screen
-	uint8_t y = 15;
-	uint8_t x = 45;
-
-	hagl_put_text(L"RED", 		x, y, RED, font6x9);
-	y += 15;
-	hagl_put_text(L"GREEN", 	x, y, GREEN, font6x9);
-	y += 15;
-	hagl_put_text(L"BLUE", 		x, y, BLUE, font6x9);
-	y += 15;
-	hagl_put_text(L"YELLOW", 	x, y, YELLOW, font6x9);
-	y += 15;
-	hagl_put_text(L"MAGNETA", 	x, y, MAGENTA, font6x9);
-	y += 15;
-	hagl_put_text(L"CYAN", 		x, y, CYAN, font6x9);
-	y += 15;
-	hagl_put_text(L"WHITE", 	x, y, WHITE, font6x9);
-
-
-	ST7735_copy();
-
-	HAL_Delay(2000);
 
   /* USER CODE END 2 */
 
@@ -162,8 +191,11 @@ int main(void)
   /* USER CODE BEGIN WHILE */
 	while (1)
 	{
-	/* USER CODE END WHILE */
-	/* USER CODE BEGIN 3 */
+		soft_timers_event(-1);
+
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
 	}
   /* USER CODE END 3 */
 }
@@ -228,10 +260,13 @@ static void MX_NVIC_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-//void HAL_SYSTICK_Callback(void)
-//{
-//	soft_timers_update_ticks();
-//}
+
+
+void HAL_SYSTICK_Callback(void)
+{
+	soft_timers_update_ticks();
+}
+
 
 void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
 {
@@ -240,6 +275,7 @@ void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
 		ST7735_transfer_done();
 	}
 }
+
 /* USER CODE END 4 */
 
 /**

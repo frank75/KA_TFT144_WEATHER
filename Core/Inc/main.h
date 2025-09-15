@@ -32,9 +32,9 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-//#include "stlm75.h"
-//#include "lps331.h"
-//#include "HTS221_i2c_lib.h"
+#include "STLM75/stlm75.h"
+#include "LPS331/lps331.h"
+#include "HTS221/HTS221_i2c_lib.h"
 #include "TFT_ST7735/TFT_ST7735.h"
 /* USER CODE END Includes */
 
@@ -80,9 +80,9 @@ void Error_Handler(void);
 #define LM75_ADDRESS (0x48)
 #define LPS331_ADDRESS (0x5D)
 #define HTS221_ADDRESS (0x5F)
-//extern  TSENSOR_InitTypeDef Stlm75;
-//extern  PSENSOR_InitTypeDef Lps331;
-//extern  HSENSOR_InitTypeDef Hts221;
+extern  TSENSOR_InitTypeDef Stlm75;
+extern  PSENSOR_InitTypeDef Lps331;
+extern  HSENSOR_InitTypeDef Hts221;
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus
