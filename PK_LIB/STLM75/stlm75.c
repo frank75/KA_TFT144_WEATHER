@@ -7,6 +7,13 @@
 uint8_t date_write[2];
 uint8_t date_read[2];
 
+static void Write8(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint8_t Value);
+//static void Write16(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint16_t Value);
+
+//static uint8_t Read8(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
+static uint16_t Read16(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
+
+
 TSENSOR_DrvTypeDef Stlm75Drv =
 { STLM75_Init, STLM75_IsReady, STLM75_ReadStatus, STLM75_ReadUncompTemp, };
 
@@ -134,6 +141,7 @@ void Write8(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint8_t Value)
 			&Value, 1, LM75_I2C_TIMEOUT);
 }
 
+/*
 void Write16(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint16_t Value)
 {
 	uint8_t buf[2];
@@ -142,7 +150,9 @@ void Write16(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint16_t Value)
 	HAL_I2C_Mem_Write(stlm75->stlm75_i2c, ((stlm75->Address) << 1), Register, 1,
 			buf, 2, LM75_I2C_TIMEOUT);
 }
+*/
 
+/*
 uint8_t Read8(TSENSOR_InitTypeDef *stlm75, uint8_t Register)
 {
 	uint8_t Value;
@@ -152,6 +162,7 @@ uint8_t Read8(TSENSOR_InitTypeDef *stlm75, uint8_t Register)
 
 	return Value;
 }
+*/
 
 uint16_t Read16(TSENSOR_InitTypeDef *stlm75, uint8_t Register)
 {

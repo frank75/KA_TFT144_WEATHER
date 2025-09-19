@@ -51,11 +51,11 @@ void TSENSOR_IO_Read(uint16_t DevAddress, uint8_t *pBuffer, uint8_t ReadAddr,
 		uint16_t Length);
 uint16_t TSENSOR_IO_IsDeviceReady(uint16_t DevAddress, uint32_t Trials);
 
-void Write8(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint8_t Value);
-void Write16(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint16_t Value);
-
-uint8_t Read8(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
-uint16_t Read16(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
+//void Write8(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint8_t Value);
+//void Write16(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint16_t Value);
+//
+//uint8_t Read8(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
+//uint16_t Read16(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
 
 #ifdef __cplusplus
  }

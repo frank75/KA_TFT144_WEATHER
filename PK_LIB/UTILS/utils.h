@@ -14,8 +14,6 @@
 void Info_Text();
 void Demo_Text();
 
-float Get_Temperatura();
-
 void timer_sensors(stimer_t *stmr);
 void timer_tft(stimer_t *stmr);
 

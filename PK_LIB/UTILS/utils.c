@@ -20,8 +20,9 @@
 
 static float Temperatura = 0.0;
 static float Pressure = 0.0;
-
-float tempCelsius, humi;
+static float TempCelsius = 0.0;
+static float Humi = 0.0;
+static float Lux = 0.0;
 
 uint8_t humi_timer_cnt = 0;
 
@@ -78,6 +79,11 @@ void Info_Text()
 	ST7735_copy();
 	HAL_Delay(1000);
 
+	y += 15;
+	hagl_put_text(L"TSL2572", x, y, WHITE, font6x9);
+	ST7735_copy();
+	HAL_Delay(1000);
+
 //	ST7735_copy();
 }
 
@@ -108,6 +114,7 @@ void Demo_Text()
 	ST7735_copy();
 }
 
+
 #define MB_BUFFER_SIZE 100
 
 void Display_Temp(float Temp)
@@ -127,13 +134,7 @@ void Display_Temp(float Temp)
 	printf("Temp: %.1f C\n", Temp);
 
 	//Na display
-	ST7735_clear_display();
-
-	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
-
 	hagl_put_text( wcs, 25, 15, YELLOW, font6x9);
-
-//	ST7735_copy();
 }
 
 
@@ -154,13 +155,7 @@ void Display_Pressure(float Press)
 	printf("Press: %.0f hPa\n", Press);
 
 	//Na display
-//	ST7735_clear_display();
-//
-//	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
-//
 	hagl_put_text( wcs, 25, 30, YELLOW, font6x9);
-//
-//	ST7735_copy();
 }
 
 
@@ -181,20 +176,34 @@ void Display_Humi(float humi)
 	printf("Humi: %d %c \n", (int)humi, '%');
 
 	//Na display
-//	ST7735_clear_display();
-
-//	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
-
 	hagl_put_text( wcs, 25, 45, YELLOW, font6x9);
+}
 
-	ST7735_copy();
 
+void Display_Lux(float _lux)
+{
+	wchar_t wcs[MB_BUFFER_SIZE];
+	char mbs[MB_BUFFER_SIZE];
+	char *ptr = mbs;
+	int length;
+
+	sprintf(mbs, "Lux: %.0f lux", _lux);
+
+	//Konwersja z char do wchar_t
+	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
+	wcs[length] = L'\0';
+
+	//Na terminal
+	printf("Lux: %.0f lux\n", _lux);
+
+	//Na display
+	hagl_put_text( wcs, 25, 60, YELLOW, font6x9);
 }
 
 
 void timer_sensors(stimer_t *stmr)
 {
-
+	// Czujnik temperatury
 	if (Stlm75.stlm75_i2c->State == HAL_I2C_STATE_READY)
 	{
 		Temperatura = STLM75_GetTemp(&Stlm75);
@@ -202,11 +211,13 @@ void timer_sensors(stimer_t *stmr)
 
 //	Temperatura = pressure_getTemperature(&Lps331);
 
+	// Czujnik cisnienia
 	if (Lps331.lps331_i2c->State == HAL_I2C_STATE_READY)
 	{
 		Pressure = pressure_getPressure(&Lps331);
 	}
 
+	// Czujnik wilgoci
 	if (Hts221.hts221_i2c->State == HAL_I2C_STATE_READY)
 	{
 		HTS221_I2C_SetOneShot(&Hts221);
@@ -216,59 +227,40 @@ void timer_sensors(stimer_t *stmr)
 	if ((Hts221.hts221_i2c->State == HAL_I2C_STATE_READY)
 			&& (HTS221_I2C_GetStatus(&Hts221)))
 	{
-		HTS221_I2C_Read_Temp_Humi(&Hts221, &tempCelsius, &humi);
+		HTS221_I2C_Read_Temp_Humi(&Hts221, &TempCelsius, &Humi);
 	}
 
-	Display_Temp(Temperatura);
-	Display_Pressure(Pressure);
-	Display_Humi(humi);
+	// Czujnik swiatla
+	ALS_enable( &tsl2572 );
+	HAL_Delay(500); //Niestety musi być
 
+	uint8_t status = ALS_getStatus( &tsl2572 );
+
+	if ((tsl2572.als_i2c->State == HAL_I2C_STATE_READY) && status == 1 )
+	{
+		uint32_t value = ALS_getFullLuminosity( &tsl2572 );
+		uint16_t ch0 = ALS_getLuminosity(&tsl2572, value, 0);
+		uint16_t ch1 = ALS_getLuminosity(&tsl2572, value, 1);
+
+		Lux = ALS_calculateLux(&tsl2572, ch0, ch1);
+	}
+
+	ALS_disable( &tsl2572 );
 }
 
 
 void timer_tft(stimer_t *stmr)
 {
-	char buffor[20];
-
-//	HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-
-//	SSD1306_Clear(BLACK);
+	// Clear
 	ST7735_clear_display();
-
+	// Ramka
 	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
 
-	sprintf(buffor, "%.1f C", Temperatura);
+	Display_Temp(Temperatura);
+	Display_Pressure(Pressure);
+	Display_Humi(Humi);
+	Display_Lux(Lux);
 
-	// Write text on the screen
-	uint8_t y = 15;
-	uint8_t x = 45;
-
-	hagl_put_text((wchar_t *)buffor, x, y, RED, font6x9);
-
-	printf("%s\n", buffor);
-
+	//bufor na wyswietlacz - to musi być
 	ST7735_copy();
-
-//	GFX_setCursor(20, 5);
-//	GFX_puts(buffor);
-//
-//	sprintf(buffor, "%.0f hPa", Pressure);
-//
-//	GFX_setCursor(20, 25);
-//	GFX_puts(buffor);
-//
-////	sprintf(buffor, "T: %+-2d.%d%cC ", (int)tempCelsius, tmp_uchar, (char)1);
-//	sprintf(buffor, "%d %c ", (int) humi, '%');
-//
-//	GFX_setCursor(20, 45);
-//	GFX_puts(buffor);
-//
-//	SSD1306_Display();
-
-}
-
-
-float Get_Temperatura()
-{
-	return Temperatura;
 }

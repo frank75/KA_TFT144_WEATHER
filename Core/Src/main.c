@@ -36,6 +36,7 @@
 #include "STLM75/stlm75.h"
 #include "LPS331/lps331.h"
 #include "HTS221/HTS221_i2c_lib.h"
+#include "TSL2572/TSL2572.h"
 
 /* USER CODE END Includes */
 
@@ -63,6 +64,7 @@ uint32_t Tick_LD2;
 TSENSOR_InitTypeDef Stlm75;
 PSENSOR_InitTypeDef Lps331;
 HSENSOR_InitTypeDef Hts221;
+ALSSENSOR_InitTypeDef tsl2572;
 
 /* USER CODE END PV */
 
@@ -167,6 +169,18 @@ int main(void)
 
   HAL_Delay(500);
 
+  uint8_t als_status = ALS_init( &tsl2572 );
+  if (als_status == 0)
+  {
+	  printf("TSL2572 OK\n");
+  }
+  else
+  {
+	  printf("TSL2572 ERR\n");
+  }
+
+  HAL_Delay(500);
+
   Info_Text();
 
   HAL_Delay(1000);
@@ -178,8 +192,8 @@ int main(void)
   soft_timers_init();
 
 //  soft_timers_timer_set(0, 1000, 1, timer_oled);
-  soft_timers_timer_set(1, 2000, 1, timer_sensors);
-//  soft_timers_timer_set(1, 1500, 1, timer_tft);
+  soft_timers_timer_set(0, 2000, 1, timer_sensors);
+  soft_timers_timer_set(1, 1000, 1, timer_tft);
 
   HAL_Delay(500);
 
