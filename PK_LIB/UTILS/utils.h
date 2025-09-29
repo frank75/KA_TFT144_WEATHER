@@ -12,6 +12,9 @@
 
 
 void Info_Text();
+void Info_Text_GFX();
+void InfoToGFX(char *message, uint8_t x, uint8_t y, uint16_t color);
+
 void Demo_Text();
 
 void timer_sensors(stimer_t *stmr);

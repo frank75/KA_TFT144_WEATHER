@@ -139,8 +139,12 @@ void ST7735_init(SPI_HandleTypeDef *hspi)
 
 	ST7735_cmd(ST7735S_SLPOUT);
 	HAL_Delay(120);
-
 	ST7735_cmd(ST7735S_DISPON);
+	
+	//After DISPON the contents of the old screen remained,
+	//so clean it
+	ST7735_clear_display();
+	ST7735_copy();
 }
 
 /*
@@ -194,6 +198,13 @@ void ST7735_clear_display(void)
  */
 void ST7735_put_pixel(int x, int y, uint16_t color)
 {
+	frame_buffer[x + y * LCD_WIDTH] = color;
+}
+
+
+void ST7735_DrawPixel(int16_t x, int16_t y, uint16_t color)
+{
+//	ST7735_put_pixel( (int)x, (int)y, color );
 	frame_buffer[x + y * LCD_WIDTH] = color;
 }
 

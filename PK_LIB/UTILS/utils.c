@@ -16,6 +16,21 @@
 #include "font6x9.h"
 #include "rgb565.h"
 
+#include "Adafruit_GFX/PK_Adafruit_GFX.h"
+#include "Adafruit_GFX/gfxfont.h"
+
+#include "Adafruit_GFX/fonts/FreeMono9pt7b.h"
+#include "Adafruit_GFX/fonts/FreeMonoBold9pt7b.h"
+
+#include "Adafruit_GFX/fonts/FreeSans9pt7b.h"
+#include "Adafruit_GFX/fonts/FreeSansBold9pt7b.h"
+
+#include "Adafruit_GFX/fonts/FreeSans8pt7b.h"
+#include "Adafruit_GFX/fonts/FreeSansBold8pt7b.h"
+
+#include "Adafruit_GFX/fonts/FreeSerif9pt7b.h"
+#include "Adafruit_GFX/fonts/FreeSerifBold9pt7b.h"
+
 #include "PK_Soft_Timers/soft_timers.h"
 
 static float Temperatura = 0.0;
@@ -43,12 +58,65 @@ PUTCHAR_PROTOTYPE
   return ch;
 }
 
+void GFX_put_text(char *str, int x0, int y0, uint16_t color, const GFXfont *font)
+{
+	GFX_setFont(font);
+	GFX_setTextColor(color);
+	GFX_setTextColorBg(color, BLACK);
+	GFX_setCursor(x0, y0);
+	GFX_puts(str);
+}
+
+
+void InfoToGFX(char *message, uint8_t x, uint8_t y, uint16_t color)
+{
+	GFX_put_text( message, x, y, color, &FreeSans8pt7b);
+}
+
+
+void Info_Text_GFX()
+{
+	GFX_clearDisplay();
+
+	GFX_drawRect(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
+
+	uint8_t y = 25;
+	uint8_t x = 15;
+	const uint8_t lw = 18;
+
+	GFX_put_text("Czujniki:", x, y, WHITE, &FreeSans8pt7b);
+	ST7735_copy();
+	HAL_Delay(1000);
+
+	y += lw;
+	GFX_put_text("TFT_ST7735", x, y, WHITE, &FreeSans8pt7b);
+	ST7735_copy();
+	HAL_Delay(1000);
+
+	y += lw;
+	GFX_put_text("STLM75", x, y, WHITE, &FreeSans8pt7b);
+	ST7735_copy();
+	HAL_Delay(1000);
+
+	y += lw;
+	GFX_put_text("LPS331", x, y, WHITE, &FreeSans8pt7b);
+	ST7735_copy();
+	HAL_Delay(1000);
+
+	y += lw;
+	GFX_put_text("HTS221", x, y, WHITE, &FreeSans8pt7b);
+	ST7735_copy();
+	HAL_Delay(1000);
+
+	y += lw;
+	GFX_put_text("TSL2572", x, y, WHITE, &FreeSans8pt7b);
+	ST7735_copy();
+	HAL_Delay(1000);
+}
 
 void Info_Text()
 {
-
-	ST7735_clear_display();
-//	ST7735_copy();
+	GFX_clearDisplay();
 
 	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
 
@@ -89,7 +157,7 @@ void Info_Text()
 
 void Demo_Text()
 {
-	ST7735_clear_display();
+	GFX_clearDisplay();
 
 	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
 
@@ -117,87 +185,91 @@ void Demo_Text()
 
 #define MB_BUFFER_SIZE 100
 
-void Display_Temp(float Temp)
+void Display_Temp(uint8_t x, uint8_t y, float Temp)
 {
-	wchar_t wcs[MB_BUFFER_SIZE];
+//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-	char *ptr = mbs;
-	int length;
+//	char *ptr = mbs;
+//	int length;
 
 	sprintf(mbs, "Temp: %.1f C", Temp);
 
 	//Konwersja z char do wchar_t
-	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-	wcs[length] = L'\0';
+//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
+//	wcs[length] = L'\0';
 
 	//Na terminal
 	printf("Temp: %.1f C\n", Temp);
 
 	//Na display
-	hagl_put_text( wcs, 25, 15, YELLOW, font6x9);
+	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b);
+//	hagl_put_text( wcs, 25, 15, YELLOW, font6x9);
 }
 
 
-void Display_Pressure(float Press)
+void Display_Pressure(uint8_t x, uint8_t y, float Press)
 {
-	wchar_t wcs[MB_BUFFER_SIZE];
+//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-	char *ptr = mbs;
-	int length;
+//	char *ptr = mbs;
+//	int length;
 
 	sprintf(mbs, "Press: %.0f hPa", Press);
 
 	//Konwersja z char do wchar_t
-	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-	wcs[length] = L'\0';
+//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
+//	wcs[length] = L'\0';
 
 	//Na terminal
 	printf("Press: %.0f hPa\n", Press);
 
 	//Na display
-	hagl_put_text( wcs, 25, 30, YELLOW, font6x9);
+	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b);
+//	hagl_put_text( wcs, 25, 30, YELLOW, font6x9);
 }
 
 
-void Display_Humi(float humi)
+void Display_Humi(uint8_t x, uint8_t y, float humi)
 {
-	wchar_t wcs[MB_BUFFER_SIZE];
+//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-	char *ptr = mbs;
-	int length;
+//	char *ptr = mbs;
+//	int length;
 
 	sprintf(mbs, "Humi: %d %c ", (int)humi, '%');
 
 	//Konwersja z char do wchar_t
-	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-	wcs[length] = L'\0';
+//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
+//	wcs[length] = L'\0';
 
 	//Na terminal
 	printf("Humi: %d %c \n", (int)humi, '%');
 
 	//Na display
-	hagl_put_text( wcs, 25, 45, YELLOW, font6x9);
+	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b);
+//	hagl_put_text( wcs, 25, 45, YELLOW, font6x9);
 }
 
 
-void Display_Lux(float _lux)
+void Display_Lux(uint8_t x, uint8_t y, float _lux)
 {
-	wchar_t wcs[MB_BUFFER_SIZE];
+//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-	char *ptr = mbs;
-	int length;
+//	char *ptr = mbs;
+//	int length;
 
 	sprintf(mbs, "Lux: %.0f lux", _lux);
 
 	//Konwersja z char do wchar_t
-	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-	wcs[length] = L'\0';
+//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
+//	wcs[length] = L'\0';
 
 	//Na terminal
 	printf("Lux: %.0f lux\n", _lux);
 
 	//Na display
-	hagl_put_text( wcs, 25, 60, YELLOW, font6x9);
+	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b);
+//	hagl_put_text( wcs, 25, 60, YELLOW, font6x9);
 }
 
 
@@ -252,14 +324,23 @@ void timer_sensors(stimer_t *stmr)
 void timer_tft(stimer_t *stmr)
 {
 	// Clear
-	ST7735_clear_display();
+	GFX_clearDisplay();
 	// Ramka
-	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
+//	hagl_draw_rectangle(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE);
+	GFX_drawRect(1, 1, DISPLAY_WIDTH - 1, DISPLAY_HEIGHT - 1, CYAN);
 
-	Display_Temp(Temperatura);
-	Display_Pressure(Pressure);
-	Display_Humi(Humi);
-	Display_Lux(Lux);
+	uint8_t x0 = 6, y0 = 30, lw = 25;
+
+	Display_Temp(x0, y0, Temperatura);
+	y0 += lw;
+
+	Display_Pressure(x0, y0, Pressure);
+	y0 += lw;
+
+	Display_Humi(x0, y0, Humi);
+
+	y0 += lw;
+	Display_Lux(x0, y0, Lux);
 
 	//bufor na wyswietlacz - to musi być
 	ST7735_copy();

@@ -45,6 +45,7 @@
 #define WHITE     0xffffU
 */
 
+void ST7735_DrawPixel(int16_t x, int16_t y, uint16_t color);
 
 void ST7735_init(SPI_HandleTypeDef *hspi);
 void ST7735_fill_box(int x, int y, int width, int height, uint16_t color);

@@ -29,6 +29,9 @@
 #include "FOR_HAGL/rotozoom.h"
 #include "FOR_HAGL/plasma.h"
 
+#include "Adafruit_GFX/PK_Adafruit_GFX.h"
+#include "Adafruit_GFX/gfxfont.h"
+
 #include "UTILS/utils.h"
 #include "PK_Soft_Timers/soft_timers.h"
 
@@ -135,57 +138,81 @@ int main(void)
 
   ST7735_init(&hspi1);
 
-  HAL_Delay(1000);
+  GFX_Init(LCD_WIDTH, LCD_HEIGHT);
 
-  ST7735_clear_display();
-  ST7735_copy();
-
-  HAL_Delay(1000);
-
-  STLM75_Init(&Stlm75, &hi2c1, LM75_ADDRESS);
   HAL_Delay(500);
 
+  uint8_t y = 25;
+  uint8_t x = 10;
+  const uint8_t lw = 18;
+
+  GFX_drawRect(2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, CYAN);
+
+  InfoToGFX("Czujniki:", x, y, WHITE );
+  GFX_display();
+  HAL_Delay(1000);
+
+  y += lw;
+  InfoToGFX("TFT_ST7735", x, y, WHITE);
+  GFX_display();
+
+  STLM75_Init(&Stlm75, &hi2c1, LM75_ADDRESS);
+  HAL_Delay(1000);
+
+  y += lw;
+  InfoToGFX("STLM75 OK", x, y, WHITE );
+  GFX_display();
+  HAL_Delay(1000);
+
+  y += lw;
   pressure_i2cDriverInit(&Lps331, &hi2c1, LPS331_ADDRESS);
   if (pressure_defaultCofig(&Lps331) == 1)
   {
 	  printf("LPS331 OK\n");
+	  InfoToGFX("LPS331 OK", x, y, WHITE );
   }
   else
   {
 	  printf("LPS331 ERR\n");
+	  InfoToGFX("LPS331 ERR", x, y, RED );
   }
+  GFX_display();
+  HAL_Delay(1000);
 
-  HAL_Delay(500);
-
+  y += lw;
   HTS221_i2cDriverInit(&Hts221, &hi2c1, HTS221_ADDRESS);
   if (HTS221_I2C_Init(&Hts221))
   {
 	  printf("HTS221 ERR\n");
+	  InfoToGFX("HTS221 ERR", x, y, RED);
   }
   else
   {
 	  printf("HTS221 OK\n");
+	  InfoToGFX("HTS221 OK", x, y, WHITE);
   }
+  GFX_display();
+  HAL_Delay(1000);
 
-  HAL_Delay(500);
-
+  y += lw;
   uint8_t als_status = ALS_init( &tsl2572 );
   if (als_status == 0)
   {
 	  printf("TSL2572 OK\n");
+	  InfoToGFX("TSL2572 OK", x, y, WHITE);
   }
   else
   {
 	  printf("TSL2572 ERR\n");
+	  InfoToGFX("TSL2572 ERR", x, y, RED);
   }
+  GFX_display();
 
-  HAL_Delay(500);
+//  HAL_Delay(500);
+//  Info_Text_GFX();
 
-  Info_Text();
-
-  HAL_Delay(1000);
-
-  Demo_Text();
+//  HAL_Delay(1000);
+//  Demo_Text();
 
   HAL_Delay(2000);
 
