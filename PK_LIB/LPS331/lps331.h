@@ -1,14 +1,19 @@
-/*
- * lps331.h
+/**
+ ******************************************************************************
+ * @file		: lps331.h
+ * @brief		: LPS331 pressure sensor library
  *
- *  Created on: 6 lip 2022
- *      Author: frank75
+ * Created on	: Jul 6, 2025
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ ******************************************************************************
  */
 
 #ifndef INC_LPS331_H_
 #define INC_LPS331_H_
 
-#include "../Common/psensor.h"
+#include "psensor.h"
 
 //#define T_PRESSURE_P    const uint8_t*
 

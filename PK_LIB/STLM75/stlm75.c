@@ -1,3 +1,32 @@
+/**
+ ******************************************************************************
+ * @file		: stlm75.c
+ * @brief		: This file provides a set of functions needed to manage the
+ * 				: STLM75 Temperature Sensor.
+ *
+ * Created on	: 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ * Thanks to	: MCD Application Team
+ *
+ ******************************************************************************
+ */
+/**
+ ******************************************************************************
+ * @attention
+ *
+ * <h2><center>&copy; Copyright (c) 2014 STMicroelectronics.
+ * All rights reserved.</center></h2>
+ *
+ * This software component is licensed by ST under BSD 3-Clause license,
+ * the "License"; You may not use this file except in compliance with the
+ * License. You may obtain a copy of the License at:
+ *                        opensource.org/licenses/BSD-3-Clause
+ *
+ ******************************************************************************
+ */
+
 #include "main.h"
 #include "stlm75.h"
 #include "i2c.h"
@@ -14,7 +43,12 @@ static void Write8( TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint8_t Value
 static uint16_t Read16( TSENSOR_InitTypeDef *stlm75, uint8_t Register );
 
 TSENSOR_DrvTypeDef Stlm75Drv =
-{ STLM75_Init, STLM75_IsReady, STLM75_ReadStatus, STLM75_ReadUncompTemp, };
+{
+		STLM75_Init,
+		STLM75_IsReady,
+		STLM75_ReadStatus,
+		STLM75_ReadUncompTemp,
+};
 
 /**
  * @brief  Set STLM75 Initialization.

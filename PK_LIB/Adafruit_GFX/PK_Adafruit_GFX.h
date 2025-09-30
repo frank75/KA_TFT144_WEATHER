@@ -1,10 +1,14 @@
-/*
- * PK_Adafruit_GFX.h
+/**
+ ******************************************************************************
+ * @file		: PK_Adafruit_GFX.h
+ * @brief		: Based on and thanks for Adafruit GFX Library version 1.10.12
  *
- *  Created on: 24 cze 2022
- *      Author: frank75
+ * Created on	: Jun 24, 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ ******************************************************************************
  */
-
 #ifndef INC_PK_ADAFRUIT_GFX_H_
 #define INC_PK_ADAFRUIT_GFX_H_
 
@@ -13,19 +17,17 @@
 
 #define abs(x) ((x)>0?(x):-(x))
 
-//typedef enum
-//{
-//	false,
-//	true,
-//	error
-//} bool;
-
 void GFX_Init( int16_t w, int16_t h );
 
+/** Added by frank75 */
 //#define GFX_drawPixel(x, y, color) SSD1306_DrawPixel( x, y, color)
 #define GFX_drawPixel(x, y, color) ST7735_DrawPixel( x, y, color)
 #define GFX_display() ST7735_copy()
 #define GFX_clearDisplay() ST7735_clear_display();
+
+/** Added by frank75 */
+//void GFX_puts( int x, int y, char *str, uint8_t txt_size, uint8_t color, uint8_t bg );
+void GFX_puts( char *str );
 
 // TRANSACTION API / CORE DRAW API
 void GFX_startWrite( void );
@@ -90,9 +92,5 @@ void GFX_cp437( bool x );
 uint8_t GFX_getRotation( void );
 int16_t GFX_getCursorX( void );
 int16_t GFX_getCursorY( void );
-
-/***** Moje *****/
-//void GFX_puts( int x, int y, char *str, uint8_t txt_size, uint8_t color, uint8_t bg );
-void GFX_puts( char *str );
 
 #endif /* INC_PK_ADAFRUIT_GFX_H_ */

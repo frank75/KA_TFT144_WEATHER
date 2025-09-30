@@ -1,3 +1,32 @@
+/**
+ ******************************************************************************
+ * @file		: stlm75.c
+ * @brief		: This file provides a set of functions needed to manage the
+ * 				: STLM75 Temperature Sensor.
+ *
+ * Created on	: 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ * Thanks to	: MCD Application Team
+ *
+ ******************************************************************************
+ */
+/**
+ ******************************************************************************
+ * @attention
+ *
+ * <h2><center>&copy; Copyright (c) 2014 STMicroelectronics.
+ * All rights reserved.</center></h2>
+ *
+ * This software component is licensed by ST under BSD 3-Clause license,
+ * the "License"; You may not use this file except in compliance with the
+ * License. You may obtain a copy of the License at:
+ *                        opensource.org/licenses/BSD-3-Clause
+ *
+ ******************************************************************************
+ */
+
 #ifndef __STLM75_H
 #define __STLM75_H
 
@@ -6,7 +35,7 @@
 #endif
 
 /* Includes ------------------------------------------------------------------*/
-#include "Common/tsensor.h"
+#include "tsensor.h"
 
 /******************************************************************************/
 /*************************** START REGISTER MAPPING  **************************/

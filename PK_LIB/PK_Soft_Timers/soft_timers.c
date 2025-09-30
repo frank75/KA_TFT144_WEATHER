@@ -1,7 +1,23 @@
-#include <stdlib.h>
-#include <string.h>
+/**
+ ******************************************************************************
+ * @file		: soft_timer.c
+ * @brief		: Soft timers body
+ *
+ * Created on	: 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ * Thanks to	: based on: mirekk36
+ ******************************************************************************
+ */
 
 #include "soft_timers.h"
+
+enum
+{
+	disable,
+	enable
+};
 
 stimer_t stimers[MAX_TIMERS];
 
@@ -48,13 +64,13 @@ void soft_timers_timer_set( uint8_t nr, uint16_t interval, uint8_t enabled, void
 
 void soft_timers_enable_timer( uint8_t nr )
 {
-	stimers[nr].enabled = _enable;
+	stimers[nr].enabled = enable;
 	stimers[nr].ticks = stimers[nr].interval;
 }
 
 void soft_timers_disable_timer( uint8_t nr )
 {
-	stimers[nr].enabled = _disable;
+	stimers[nr].enabled = disable;
 }
 
 void soft_timers_set_timer_interval( uint8_t nr, uint16_t interval )

@@ -1,10 +1,14 @@
-/*
- * gfxfont.h
+/**
+ ******************************************************************************
+ * @file		: gfxfont.h
+ * @brief		: GFX font header
  *
- *  Created on: 07.07.2017
- *      Author: przemek
+ * Created on	: Jun 24, 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ ******************************************************************************
  */
-
 #ifndef GFXFONT_H_
 #define GFXFONT_H_
 

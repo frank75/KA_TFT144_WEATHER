@@ -1,23 +1,21 @@
+/**
+ ******************************************************************************
+ * @file		: soft_timers.h
+ * @brief		: Soft timer header
+ *
+ * Created on	: 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ * Thanks to	: based on: mirekk36
+ ******************************************************************************
+ */
+
 #ifndef SOFT_TIMERS_H_
 #define SOFT_TIMERS_H_
 
 #include "main.h"
-
-#define MAX_TIMERS 3
-
-enum
-{
-	_disable,
-	_enable
-};
-
-typedef struct soft_timer
-{
-	volatile uint16_t ticks;
-	uint8_t enabled;
-	uint16_t interval;
-	void (*soft_timer_callback)( struct soft_timer *stimer );
-} stimer_t;
+#include "soft_timers_prv.h"
 
 void soft_timers_event( int8_t tmr_nr );
 

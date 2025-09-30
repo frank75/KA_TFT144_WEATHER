@@ -35,7 +35,6 @@
 #include "UTILS/utils.h"
 #include "PK_Soft_Timers/soft_timers.h"
 
-#include "Common/tsensor.h"
 #include "STLM75/stlm75.h"
 #include "LPS331/lps331.h"
 #include "HTS221/HTS221_i2c_lib.h"

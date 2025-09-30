@@ -1,8 +1,13 @@
-/*
- * utils.c
+/**
+ ******************************************************************************
+ * @file		: utils.c
+ * @brief		: Utilities functions
  *
- *  Created on: Sep 12, 2025
- *      Author: frank75
+ * Created on	: Sep 12, 2025
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ ******************************************************************************
  */
 #include "main.h"
 #include "usart.h"
@@ -82,36 +87,36 @@ void Info_Text_GFX()
 	const uint8_t lw = 18;
 
 	GFX_put_text( "Czujniki:", x, y, WHITE, &FreeSans8pt7b );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += lw;
 	GFX_put_text( "TFT_ST7735", x, y, WHITE, &FreeSans8pt7b );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += lw;
 	GFX_put_text( "STLM75", x, y, WHITE, &FreeSans8pt7b );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += lw;
 	GFX_put_text( "LPS331", x, y, WHITE, &FreeSans8pt7b );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += lw;
 	GFX_put_text( "HTS221", x, y, WHITE, &FreeSans8pt7b );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += lw;
 	GFX_put_text( "TSL2572", x, y, WHITE, &FreeSans8pt7b );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 }
 
-void Info_Text()
+void Info_Text_Hagl()
 {
 	GFX_clearDisplay( );
 
@@ -121,35 +126,35 @@ void Info_Text()
 	uint8_t x = 45;
 
 	hagl_put_text( L"STARTING", x, y, WHITE, font6x9 );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += 15;
 	hagl_put_text( L"TFT_ST7735", x, y, WHITE, font6x9 );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += 15;
 	hagl_put_text( L"STLM75", x, y, WHITE, font6x9 );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += 15;
 	hagl_put_text( L"LPS331", x, y, WHITE, font6x9 );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += 15;
 	hagl_put_text( L"HTS221", x, y, WHITE, font6x9 );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += 15;
 	hagl_put_text( L"TSL2572", x, y, WHITE, font6x9 );
-	ST7735_copy();
+	GFX_display( );
 	HAL_Delay( 1000 );
 
-//	ST7735_copy();
+//	GFX_display( );
 }
 
 void Demo_Text()
@@ -176,7 +181,7 @@ void Demo_Text()
 	y += 15;
 	hagl_put_text( L"WHITE", x, y, WHITE, font6x9 );
 
-	ST7735_copy();
+	GFX_display( );
 }
 
 #define MB_BUFFER_SIZE 100
@@ -273,9 +278,9 @@ void Timer_Sensors( stimer_t *stmr )
 		Temperatura = STLM75_GetTemp( &Stlm75 );
 	}
 
-//	Temperatura = pressure_getTemperature(&Lps331);
+	//Temperatura = pressure_getTemperature(&Lps331);
 
-// Czujnik cisnienia
+	// Czujnik cisnienia
 	if( Lps331.lps331_i2c->State == HAL_I2C_STATE_READY )
 	{
 		Pressure = pressure_getPressure( &Lps331 );
@@ -333,7 +338,7 @@ void Timer_TFT( stimer_t *stmr )
 	Display_Lux( x0, y0, Lux );
 
 	//bufor for display - this is must be --frank75
-	ST7735_copy();
+	GFX_display( );
 }
 
 void Sensors_Init()

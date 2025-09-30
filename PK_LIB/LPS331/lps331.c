@@ -1,3 +1,15 @@
+/**
+ ******************************************************************************
+ * @file		: lps331.c
+ * @brief		: LPS331 pressure sensor library
+ *
+ * Created on	: Jul 6, 2025
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ ******************************************************************************
+ */
+
 #include "main.h"
 #include "lps331.h"
 #include "i2c.h"

@@ -1,3 +1,18 @@
+/**
+ ******************************************************************************
+ * @file		: HTS221_i2c_lib.c
+ * @brief		: HTS221 relative humidity and temperature
+ *
+ * Created on	: Aug 24, 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ * Thanks to	: based on: STM32 library for KAmodHTS221
+ * 				: 2015 BTC Korporacja, http://kamami.com http://kamami.pl
+ *
+ ******************************************************************************
+ */
+
 #include "main.h"
 
 #include "HTS221_i2c_lib.h"
