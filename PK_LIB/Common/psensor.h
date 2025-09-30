@@ -1,4 +1,3 @@
-
 /* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __PSENSOR_H
 #define __PSENSOR_H
@@ -12,8 +11,8 @@
 
 typedef struct
 {
-  I2C_HandleTypeDef       *lps331_i2c;
-  uint8_t                  Address;
+	I2C_HandleTypeDef *lps331_i2c;
+	uint8_t Address;
 } PSENSOR_InitTypeDef;
 
 #ifdef __cplusplus

@@ -6,7 +6,7 @@
 #endif
 
 /* Includes ------------------------------------------------------------------*/
-#include "../Common/tsensor.h"
+#include "Common/tsensor.h"
 
 /******************************************************************************/
 /*************************** START REGISTER MAPPING  **************************/
@@ -30,35 +30,27 @@
 #define STLM75_COMPARATOR_MODE                  ((uint8_t)0x00)
 #define STLM75_INTERRUPT_MODE                   ((uint8_t)0x02)
 
-void STLM75_Init(TSENSOR_InitTypeDef *stlm75, I2C_HandleTypeDef *i2c,
-		uint8_t Address);
-uint8_t STLM75_IsReady(uint16_t DeviceAddr, uint32_t Trials);
+void STLM75_Init( TSENSOR_InitTypeDef *stlm75, I2C_HandleTypeDef *i2c, uint8_t Address );
+uint8_t STLM75_IsReady( uint16_t DeviceAddr, uint32_t Trials );
 
 /* Sensor Request Functions */
-uint8_t STLM75_ReadStatus(uint16_t DeviceAddr);
+uint8_t STLM75_ReadStatus( uint16_t DeviceAddr );
 
-uint16_t STLM75_ReadUncompTemp(TSENSOR_InitTypeDef *stlm75);
-float STLM75_GetTemp(TSENSOR_InitTypeDef *stlm75);
+uint16_t STLM75_ReadUncompTemp( TSENSOR_InitTypeDef *stlm75 );
+float STLM75_GetTemp( TSENSOR_InitTypeDef *stlm75 );
 
 /* Temperature Sensor driver structure */
 extern TSENSOR_DrvTypeDef Stlm75Drv;
 
 /* Temperature Sensor IO functions */
-void TSENSOR_IO_Init(void);
-void TSENSOR_IO_Write(uint16_t DevAddress, uint8_t *pBuffer, uint8_t WriteAddr,
-		uint16_t Length);
-void TSENSOR_IO_Read(uint16_t DevAddress, uint8_t *pBuffer, uint8_t ReadAddr,
-		uint16_t Length);
-uint16_t TSENSOR_IO_IsDeviceReady(uint16_t DevAddress, uint32_t Trials);
+void TSENSOR_IO_Init( void );
+void TSENSOR_IO_Write( uint16_t DevAddress, uint8_t *pBuffer, uint8_t WriteAddr, uint16_t Length );
+void TSENSOR_IO_Read( uint16_t DevAddress, uint8_t *pBuffer, uint8_t ReadAddr, uint16_t Length );
+uint16_t TSENSOR_IO_IsDeviceReady( uint16_t DevAddress, uint32_t Trials );
 
-//void Write8(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint8_t Value);
-//void Write16(TSENSOR_InitTypeDef *stlm75, uint8_t Register, uint16_t Value);
-//
-//uint8_t Read8(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
-//uint16_t Read16(TSENSOR_InitTypeDef *stlm75, uint8_t Register);
 
 #ifdef __cplusplus
- }
+}
 #endif
 
 #endif

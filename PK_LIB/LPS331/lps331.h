@@ -51,7 +51,6 @@
 //#define PRESSURE_I2C_ADDRESS_0			0x5C
 //#define PRESSURE_I2C_ADDRESS_1			0x5D                 //  Slave address
 
-
 #define LPS331_I2C_TIMEOUT 1000
 
 void pressure_i2cDriverInit( PSENSOR_InitTypeDef *lps331, I2C_HandleTypeDef *i2c, uint8_t Address );
@@ -206,7 +205,6 @@ void pressure_disableDeltaPressure( PSENSOR_InitTypeDef *lps331 );
  * target 8-bit _PRESSURE_CTRL_REG1 register of LPS331AP sensor on Pressure click board.
  */
 //void pressure_spiSerialInterfaceMode( uint8_t wireInterface );
-
 /**
  * @brief Reboot memory content mode function
  *
@@ -296,6 +294,5 @@ float pressure_getPressure();
  * and convert that data to temperature in degrees Celsius.
  */
 float pressure_getTemperature();
-
 
 #endif /* INC_LPS331_H_ */

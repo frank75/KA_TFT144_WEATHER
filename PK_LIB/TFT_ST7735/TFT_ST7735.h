@@ -33,32 +33,32 @@
 #define WHITE			0xffff
 
 /*
-#define BLACK     0x0000U
-//#define RED       0xf800U
-#define RED       0x001fU
-#define GREEN     0x07e0U
-//#define BLUE      0x001fU
-#define BLUE      0xf800U
-#define YELLOW    0xffe0U
-#define MAGENTA   0xf81fU
-#define CYAN      0x07ffU
-#define WHITE     0xffffU
-*/
+ #define BLACK     0x0000U
+ //#define RED       0xf800U
+ #define RED       0x001fU
+ #define GREEN     0x07e0U
+ //#define BLUE      0x001fU
+ #define BLUE      0xf800U
+ #define YELLOW    0xffe0U
+ #define MAGENTA   0xf81fU
+ #define CYAN      0x07ffU
+ #define WHITE     0xffffU
+ */
 
-void ST7735_DrawPixel(int16_t x, int16_t y, uint16_t color);
+void ST7735_DrawPixel( int16_t x, int16_t y, uint16_t color );
 
-void ST7735_init(SPI_HandleTypeDef *hspi);
-void ST7735_fill_box(int x, int y, int width, int height, uint16_t color);
-void ST7735_put_pixel(int x, int y, uint16_t color);
-void ST7735_draw_image(int x, int y, int width, int height, const uint8_t* data);
-void ST7735_draw_image_opt(int x, int y, int width, int height, const uint8_t *data);
-void ST7735_draw_image_opt1(int x, int y, int width, int height, const uint8_t *data);
-void ST7735_draw_image_opt3(int x, int y, int width, int height, const uint8_t *data);
-void ST7735_clear_display(void);
-void ST7735_copy(void);
+void ST7735_init( SPI_HandleTypeDef *hspi );
+void ST7735_fill_box( int x, int y, int width, int height, uint16_t color );
+void ST7735_put_pixel( int x, int y, uint16_t color );
+void ST7735_draw_image( int x, int y, int width, int height, const uint8_t *data );
+void ST7735_draw_image_opt( int x, int y, int width, int height, const uint8_t *data );
+void ST7735_draw_image_opt1( int x, int y, int width, int height, const uint8_t *data );
+void ST7735_draw_image_opt3( int x, int y, int width, int height, const uint8_t *data );
+void ST7735_clear_display( void );
+void ST7735_copy( void );
 
-void ST7735_transfer_done(void);
-bool ST7735_is_busy(void);
+void ST7735_transfer_done( void );
+bool ST7735_is_busy( void );
 
 #endif /* INC_TFT_ST7735_H_ */
 

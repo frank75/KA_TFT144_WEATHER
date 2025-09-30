@@ -228,8 +228,7 @@
 
 //void HTS221_I2C_HwConfig(void);
 
-void HTS221_i2cDriverInit(HSENSOR_InitTypeDef *hts221, I2C_HandleTypeDef *i2c,
-		uint8_t Address);
+void HTS221_i2cDriverInit( HSENSOR_InitTypeDef *hts221, I2C_HandleTypeDef *i2c, uint8_t Address );
 //************************************************************************************************************//
 
 //************************************************************************************************************//
@@ -240,8 +239,7 @@ void HTS221_i2cDriverInit(HSENSOR_InitTypeDef *hts221, I2C_HandleTypeDef *i2c,
 //void HTS221_I2C_Register_Read(unsigned char regaddr, unsigned char *regval, unsigned char nob);
 //uint8_t HTS221_I2C_Register_Read( HSENSOR_InitTypeDef *hts221, uint8_t regAddress );
 
-void HTS221_I2C_Register_Read(HSENSOR_InitTypeDef *hts221, uint8_t regAddress,
-		uint8_t *regval, uint8_t nob);
+void HTS221_I2C_Register_Read( HSENSOR_InitTypeDef *hts221, uint8_t regAddress, uint8_t *regval, uint8_t nob );
 //*************************************************************************************************************//
 
 //*************************************************************************************************************//
@@ -251,14 +249,13 @@ void HTS221_I2C_Register_Read(HSENSOR_InitTypeDef *hts221, uint8_t regAddress,
 
 //void HTS221_I2C_Register_Write(unsigned char regaddr, unsigned char *regval, unsigned char nob);
 //void HTS221_I2C_Register_Write( HSENSOR_InitTypeDef *hts221, uint8_t regAddress, uint8_t writeData );
-void HTS221_I2C_Register_Write(HSENSOR_InitTypeDef *hts221, uint8_t regAddress,
-		uint8_t *regval, uint8_t nob);
+void HTS221_I2C_Register_Write( HSENSOR_InitTypeDef *hts221, uint8_t regAddress, uint8_t *regval, uint8_t nob );
 //*************************************************************************************************************//
 
 //*************************************************************************************************************//
 //Function checks sensor Id, if is correct return 0 else 1//
 
-unsigned char HTS221_I2C_Who_Am_I(HSENSOR_InitTypeDef *hts221);
+unsigned char HTS221_I2C_Who_Am_I( HSENSOR_InitTypeDef *hts221 );
 //*************************************************************************************************************//
 
 //*************************************************************************************************************//
@@ -266,30 +263,28 @@ unsigned char HTS221_I2C_Who_Am_I(HSENSOR_InitTypeDef *hts221);
 //Set control register and verifity it//
 //If veryvication is succesfull return 0 else 1
 
-unsigned char HTS221_I2C_Init(HSENSOR_InitTypeDef *hts221);
+unsigned char HTS221_I2C_Init( HSENSOR_InitTypeDef *hts221 );
 //*************************************************************************************************************//
 
 //*************************************************************************************************************//
 //Read all config register from HTS221 and format it.//
 
-void HTS221_I2C_Calib(HSENSOR_InitTypeDef *hts221);
+void HTS221_I2C_Calib( HSENSOR_InitTypeDef *hts221 );
 //*************************************************************************************************************//
 
 //*************************************************************************************************************//
 //Save temperature value under pointer "*pTemp"//
 //Save humidity value under pointer "*pHumi"//
 
-void HTS221_I2C_Read_Temp_Humi(HSENSOR_InitTypeDef *hts221, float *pTemp,
-		float *pHumi);
+void HTS221_I2C_Read_Temp_Humi( HSENSOR_InitTypeDef *hts221, float *pTemp, float *pHumi );
 //*************************************************************************************************************//
 
 //*************************************************************************************************************//
 //Make linear interpolation for argument "mes" based on calibration const from sensor x0, y0 and x1,y1 and return correct value.
 
-float HTS221_I2C_Linear_Interpolation(short x0, float y0, short x1, float y1,
-		float mes);
+float HTS221_I2C_Linear_Interpolation( short x0, float y0, short x1, float y1, float mes );
 //*************************************************************************************************************//
 
-uint8_t HTS221_I2C_GetStatus(HSENSOR_InitTypeDef *hts221);
+uint8_t HTS221_I2C_GetStatus( HSENSOR_InitTypeDef *hts221 );
 
-void HTS221_I2C_SetOneShot(HSENSOR_InitTypeDef *hts221);
+void HTS221_I2C_SetOneShot( HSENSOR_InitTypeDef *hts221 );
