@@ -1,8 +1,13 @@
-/*
- * TFT_ST7735.h
+/**
+ ******************************************************************************
+ * @file		: TFT_ST7735.c
+ * @brief		: TFT 1.44' with ST7735 driver library
  *
- *  Created on: 1 lis 2022
- *      Author: frank75
+ * Created on	: Nov 1, 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
+ *
+ ******************************************************************************
  */
 
 #ifndef INC_TFT_ST7735_H_

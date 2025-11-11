@@ -1,11 +1,14 @@
-/*
- * TFT_ST7735.c
+/**
+ ******************************************************************************
+ * @file		: TFT_ST7735.c
+ * @brief		: TFT 1.44' with ST7735 driver library
  *
- *  Created on: 1 lis 2022
- *      forbot.pl
+ * Created on	: Nov 1, 2022
+ * Author		: frank75
+ * Email		: frank75@interia.pl
  *
+ ******************************************************************************
  */
-
 #include "main.h"
 #include "spi.h"
 #include "TFT_ST7735.h"
