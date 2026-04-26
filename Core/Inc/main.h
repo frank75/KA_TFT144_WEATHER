@@ -78,6 +78,10 @@ void Error_Handler(void);
 #define TFT_RST_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
+#define DISPLAY_WIDTH 	(LCD_WIDTH)
+#define DISPLAY_HEIGHT 	(LCD_HEIGHT)
+#define DISPLAY_DEPTH 	16
+
 #define LM75_ADDRESS (0x48)
 #define LPS331_ADDRESS (0x5D)
 #define HTS221_ADDRESS (0x5F)

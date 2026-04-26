@@ -15,10 +15,7 @@
 
 #include "PK_Soft_Timers/soft_timers.h"
 
-void Info_Text_Hagl();
 void Info_Text_GFX();
-
-void Demo_Text();
 
 void Sensors_Init();
 

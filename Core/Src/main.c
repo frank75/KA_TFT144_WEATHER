@@ -21,14 +21,6 @@
 
 #include <stdio.h>
 
-#include "hagl.h"
-//#include "font6x9.h"
-#include "rgb565.h"
-
-#include "FOR_HAGL/metaballs.h"
-#include "FOR_HAGL/rotozoom.h"
-#include "FOR_HAGL/plasma.h"
-
 #include "Adafruit_GFX/PK_Adafruit_GFX.h"
 #include "Adafruit_GFX/gfxfont.h"
 
@@ -135,25 +127,17 @@ int main( void )
 	// LED_RGB_R_GPIO_Port->BSRR = (LED_RGB_R_Pin | LED_RGB_G_Pin | LED_RGB_B_Pin) << 16; // w stan niski
 	// LED_RGB_R_GPIO_Port->BSRR = (LED_RGB_R_Pin | LED_RGB_G_Pin | LED_RGB_B_Pin); // w stan wysoki
 
-	printf( "Program starting...\n" );
+	printf( "Program starting...\r\n" );
 
 	// Display init
 	ST7735_init( &hspi1 );
 
 	// Graphic init
 	GFX_Init( LCD_WIDTH, LCD_HEIGHT );
-
 	HAL_Delay( 500 );
 
 	// Sensors init
 	Sensors_Init();
-
-//  HAL_Delay(500);
-//  Info_Text_GFX();
-
-//  HAL_Delay(1000);
-//  Demo_Text();
-
 	HAL_Delay( 2000 );
 
 	soft_timers_init();

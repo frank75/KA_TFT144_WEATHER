@@ -14,27 +14,22 @@
 #include "i2c.h"
 
 #include <stdio.h>
-#include <wchar.h>
 #include <string.h>
-
-#include "hagl.h"
-#include "font6x9.h"
-#include "rgb565.h"
 
 #include "Adafruit_GFX/PK_Adafruit_GFX.h"
 #include "Adafruit_GFX/gfxfont.h"
 
-#include "Adafruit_GFX/fonts/FreeMono9pt7b.h"
-#include "Adafruit_GFX/fonts/FreeMonoBold9pt7b.h"
+//#include "Adafruit_GFX/fonts/FreeMono9pt7b.h"
+//#include "Adafruit_GFX/fonts/FreeMonoBold9pt7b.h"
 
-#include "Adafruit_GFX/fonts/FreeSans9pt7b.h"
-#include "Adafruit_GFX/fonts/FreeSansBold9pt7b.h"
+//#include "Adafruit_GFX/fonts/FreeSans9pt7b.h"
+//#include "Adafruit_GFX/fonts/FreeSansBold9pt7b.h"
 
 #include "Adafruit_GFX/fonts/FreeSans8pt7b.h"
 #include "Adafruit_GFX/fonts/FreeSansBold8pt7b.h"
 
-#include "Adafruit_GFX/fonts/FreeSerif9pt7b.h"
-#include "Adafruit_GFX/fonts/FreeSerifBold9pt7b.h"
+//#include "Adafruit_GFX/fonts/FreeSerif9pt7b.h"
+//#include "Adafruit_GFX/fonts/FreeSerifBold9pt7b.h"
 
 #include "PK_Soft_Timers/soft_timers.h"
 
@@ -86,7 +81,7 @@ void Info_Text_GFX()
 	uint8_t x = 15;
 	const uint8_t lw = 18;
 
-	GFX_put_text( "Czujniki:", x, y, WHITE, &FreeSans8pt7b );
+	GFX_put_text( "Sensors:", x, y, WHITE, &FreeSans8pt7b );
 	GFX_display( );
 	HAL_Delay( 1000 );
 
@@ -116,158 +111,59 @@ void Info_Text_GFX()
 	HAL_Delay( 1000 );
 }
 
-void Info_Text_Hagl()
-{
-	GFX_clearDisplay( );
-
-	hagl_draw_rectangle( 2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE );
-
-	uint8_t y = 15;
-	uint8_t x = 45;
-
-	hagl_put_text( L"STARTING", x, y, WHITE, font6x9 );
-	GFX_display( );
-	HAL_Delay( 1000 );
-
-	y += 15;
-	hagl_put_text( L"TFT_ST7735", x, y, WHITE, font6x9 );
-	GFX_display( );
-	HAL_Delay( 1000 );
-
-	y += 15;
-	hagl_put_text( L"STLM75", x, y, WHITE, font6x9 );
-	GFX_display( );
-	HAL_Delay( 1000 );
-
-	y += 15;
-	hagl_put_text( L"LPS331", x, y, WHITE, font6x9 );
-	GFX_display( );
-	HAL_Delay( 1000 );
-
-	y += 15;
-	hagl_put_text( L"HTS221", x, y, WHITE, font6x9 );
-	GFX_display( );
-	HAL_Delay( 1000 );
-
-	y += 15;
-	hagl_put_text( L"TSL2572", x, y, WHITE, font6x9 );
-	GFX_display( );
-	HAL_Delay( 1000 );
-
-//	GFX_display( );
-}
-
-void Demo_Text()
-{
-	GFX_clearDisplay( );
-
-	hagl_draw_rectangle( 2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, WHITE );
-
-	// Write text on the screen
-	uint8_t y = 15;
-	uint8_t x = 45;
-
-	hagl_put_text( L"RED", x, y, RED, font6x9 );
-	y += 15;
-	hagl_put_text( L"GREEN", x, y, GREEN, font6x9 );
-	y += 15;
-	hagl_put_text( L"BLUE", x, y, BLUE, font6x9 );
-	y += 15;
-	hagl_put_text( L"YELLOW", x, y, YELLOW, font6x9 );
-	y += 15;
-	hagl_put_text( L"MAGNETA", x, y, MAGENTA, font6x9 );
-	y += 15;
-	hagl_put_text( L"CYAN", x, y, CYAN, font6x9 );
-	y += 15;
-	hagl_put_text( L"WHITE", x, y, WHITE, font6x9 );
-
-	GFX_display( );
-}
-
 #define MB_BUFFER_SIZE 100
 
 void Display_Temp( uint8_t x, uint8_t y, float Temp )
 {
-//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-//	char *ptr = mbs;
-//	int length;
 
 	sprintf( mbs, "Temp: %.1f C", Temp );
 
-	//Konwersja z char do wchar_t
-//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-//	wcs[length] = L'\0';
+	//To terminal
+	printf( "Temp:\t%.1f C\r\n", Temp );
 
-//Na terminal
-	printf( "Temp: %.1f C\n", Temp );
-
-	//Na display
+	//To display
 	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b );
-//	hagl_put_text( wcs, 25, 15, YELLOW, font6x9);
 }
 
 void Display_Pressure( uint8_t x, uint8_t y, float Press )
 {
-//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-//	char *ptr = mbs;
-//	int length;
 
 	sprintf( mbs, "Press: %.0f hPa", Press );
 
-	//Konwersja z char do wchar_t
-//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-//	wcs[length] = L'\0';
+	//To terminal
+	printf( "Press:\t%.0f hPa\r\n", Press );
 
-//Na terminal
-	printf( "Press: %.0f hPa\n", Press );
-
-	//Na display
+	//To display
 	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b );
-//	hagl_put_text( wcs, 25, 30, YELLOW, font6x9);
 }
 
 void Display_Humi( uint8_t x, uint8_t y, float humi )
 {
-//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-//	char *ptr = mbs;
-//	int length;
 
 	sprintf( mbs, "Humi: %d %c ", (int)humi, '%' );
 
-	//Konwersja z char do wchar_t
-//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-//	wcs[length] = L'\0';
+	//To terminal
+	printf( "Humi:\t%d %c \r\n", (int)humi, '%' );
 
-//Na terminal
-	printf( "Humi: %d %c \n", (int)humi, '%' );
-
-	//Na display
+	//To display
 	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b );
-//	hagl_put_text( wcs, 25, 45, YELLOW, font6x9);
 }
 
 void Display_Lux( uint8_t x, uint8_t y, float _lux )
 {
-//	wchar_t wcs[MB_BUFFER_SIZE];
 	char mbs[MB_BUFFER_SIZE];
-//	char *ptr = mbs;
-//	int length;
 
 	sprintf( mbs, "Lux: %.0f lux", _lux );
 
-	//Konwersja z char do wchar_t
-//	length = mbsrtowcs(wcs, (const char**)&ptr, MB_BUFFER_SIZE, NULL);
-//	wcs[length] = L'\0';
+	//To terminal
+	printf( "Lux:\t%.0f lux\r\n", _lux );
+	printf( "------------------------------------------\r\n" );
 
-//Na terminal
-	printf( "Lux: %.0f lux\n", _lux );
-
-	//Na display
+	//To display
 	GFX_put_text( mbs, x, y, WHITE, &FreeSans8pt7b );
-//	hagl_put_text( wcs, 25, 60, YELLOW, font6x9);
 }
 
 void Timer_Sensors( stimer_t *stmr )
@@ -349,11 +245,13 @@ void Sensors_Init()
 
 	GFX_drawRect( 2, 2, DISPLAY_WIDTH - 2, DISPLAY_HEIGHT - 2, CYAN );
 
-	InfoToGFX( "Czujniki:", x, y, WHITE );
+	printf( "Sensors: \r\n" );
+	InfoToGFX( "Sensors:", x, y, WHITE );
 	GFX_display( );
 	HAL_Delay( 1000 );
 
 	y += lw;
+	printf( "TFT_ST7735: OK\r\n" );
 	InfoToGFX( "TFT_ST7735", x, y, WHITE );
 	GFX_display( );
 
@@ -361,7 +259,8 @@ void Sensors_Init()
 	HAL_Delay( 1000 );
 
 	y += lw;
-	InfoToGFX( "STLM75 OK", x, y, WHITE );
+	printf( "STLM75: OK\r\n" );
+	InfoToGFX( "STLM75:  OK", x, y, WHITE );
 	GFX_display( );
 	HAL_Delay( 1000 );
 
@@ -369,13 +268,13 @@ void Sensors_Init()
 	pressure_i2cDriverInit( &Lps331, &hi2c1, LPS331_ADDRESS );
 	if( pressure_defaultCofig( &Lps331 ) == 1 )
 	{
-		printf( "LPS331 OK\n" );
-		InfoToGFX( "LPS331 OK", x, y, WHITE );
+		printf( "LPS331: OK\r\n" );
+		InfoToGFX( "LPS331:  OK", x, y, WHITE );
 	}
 	else
 	{
-		printf( "LPS331 ERR\n" );
-		InfoToGFX( "LPS331 ERR", x, y, RED );
+		printf( "LPS331: ERR\n" );
+		InfoToGFX( "LPS331:  ERR", x, y, RED );
 	}
 	GFX_display( );
 	HAL_Delay( 1000 );
@@ -384,13 +283,13 @@ void Sensors_Init()
 	HTS221_i2cDriverInit( &Hts221, &hi2c1, HTS221_ADDRESS );
 	if( HTS221_I2C_Init( &Hts221 ) )
 	{
-		printf( "HTS221 ERR\n" );
-		InfoToGFX( "HTS221 ERR", x, y, RED );
+		printf( "HTS221: ERR\r\n" );
+		InfoToGFX( "HTS221:  ERR", x, y, RED );
 	}
 	else
 	{
-		printf( "HTS221 OK\n" );
-		InfoToGFX( "HTS221 OK", x, y, WHITE );
+		printf( "HTS221: OK\r\n" );
+		InfoToGFX( "HTS221:  OK", x, y, WHITE );
 	}
 	GFX_display( );
 	HAL_Delay( 1000 );
@@ -399,13 +298,14 @@ void Sensors_Init()
 	uint8_t als_status = ALS_init( &tsl2572 );
 	if( als_status == 0 )
 	{
-		printf( "TSL2572 OK\n" );
-		InfoToGFX( "TSL2572 OK", x, y, WHITE );
+		printf( "TSL2572: OK\r\n" );
+		InfoToGFX( "TSL2572: OK", x, y, WHITE );
 	}
 	else
 	{
-		printf( "TSL2572 ERR\n" );
-		InfoToGFX( "TSL2572 ERR", x, y, RED );
+		printf( "TSL2572: ERR\r\n" );
+		InfoToGFX( "TSL2572: ERR", x, y, RED );
 	}
+	printf( "------------------------------------------\r\n" );
 	GFX_display( );
 }
